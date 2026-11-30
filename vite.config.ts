@@ -36,7 +36,7 @@ function hashedFonts(): Plugin {
   };
 }
 
-/** Files generated from templates/ at the site root; `dev`: `npm run dev` serves it too. */
+/** Files generated from templates/ at the site root; `dev`: `pnpm run dev` serves it too. */
 const GENERATED = {
   '/site.webmanifest': { mode: 'json', type: 'application/manifest+json', dev: true },
   '/llms.txt': { mode: 'text', type: 'text/plain; charset=utf-8', dev: true },

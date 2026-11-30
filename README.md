@@ -206,9 +206,9 @@ The Mac sends how long it has been on the charger as `poweredFor`, so if the Wi-
 
 ## Run it for your area
 
-You need Node 24 or newer, npm 11 or newer, a Cloudflare account and, optionally, a domain on Cloudflare. `.node-version` selects Node 24 and `packageManager` in `package.json` pins npm 11.19.1 for Corepack and Cloudflare Workers Builds.
+You need Node 24 or newer, pnpm 11 or newer, a Cloudflare account and, optionally, a domain on Cloudflare. `.node-version` selects Node 24 and `packageManager` in `package.json` pins pnpm 12.23.0 for Corepack and Cloudflare Workers Builds.
 
-1. **Fork and clone**, then `npm install`.
+1. **Fork and clone**, then `pnpm install`.
 2. **Edit `site.config.ts`**, the deployment's identity:
 
    | Field | Meaning |
@@ -232,23 +232,23 @@ You need Node 24 or newer, npm 11 or newer, a Cloudflare account and, optionally
 
 3. **Edit the place copy** in `src/i18n/*.ts` (for example `masthead`, `footer.measured`, `footer.operator` and `scope`) and the `<head>` copy in `src/i18n/head.ts`.
 4. **Review the prose** in `index.html`, `privacy.html`, `404.html` and `templates/` (`llms.txt`, `site.webmanifest`, `.well-known/security.txt`) that names the area or operator. Config values go in as `%site.<path>%` and the start date as `%since.<locale>%`; the build fails on an unknown placeholder.
-5. **Configure Cloudflare**: `cp cloudflare.example.config.ts cloudflare.config.ts` and replace the placeholders (Worker and database names, `npx --no-install cf d1 create`, Turnstile widget and hostnames, `SITE_URL`). Each rate limiter namespace must be unique in your account. Create the queue that power alerts go through once, with `npx --no-install cf queues create lights-on-push`. Set `workersDev` to `false` once a custom domain is live.
-6. **Set the secrets** (`cf auth login`, then `npx --no-install cf workers secrets update <NAME>`):
+5. **Configure Cloudflare**: `cp cloudflare.example.config.ts cloudflare.config.ts` and replace the placeholders (Worker and database names, `pnpm exec cf d1 create`, Turnstile widget and hostnames, `SITE_URL`). Each rate limiter namespace must be unique in your account. Create the queue that power alerts go through once, with `pnpm exec cf queues create lights-on-push`. Set `workersDev` to `false` once a custom domain is live.
+6. **Set the secrets** (`cf auth login`, then `pnpm exec cf workers secrets update <NAME>`):
 
    | Secret | Purpose |
    | --- | --- |
    | `ADMIN_USERNAME` | Admin sign-in name (case-insensitive) |
-   | `ADMIN_PASSWORD_HASH` | PBKDF2 hash of a password of at least 12 characters: `npm run --silent hash-password \| npx --no-install cf workers secrets update ADMIN_PASSWORD_HASH`. Changing it signs out every session |
+   | `ADMIN_PASSWORD_HASH` | PBKDF2 hash of a password of at least 12 characters: `pnpm run --silent hash-password \| pnpm exec cf workers secrets update ADMIN_PASSWORD_HASH`. Changing it signs out every session |
    | `TURNSTILE_SECRET_KEY` | The Turnstile widget's secret key |
    | `ADMIN_API_TOKEN` | Optional: bearer token for scripts; generate it with `openssl rand -hex 32` |
    | `HEARTBEAT_TOKEN` | Optional: bearer token for the sensor; generate it with `openssl rand -hex 32` |
-   | `VAPID_PRIVATE_KEY` | Optional: the key that signs power alerts, an ECDSA P-256 private key as a one-line JWK: `npm run --silent vapid-keys | npx --no-install cf workers secrets update VAPID_PRIVATE_KEY`. The public key is derived from it and served at `GET /api/push/key`; until it is set, that answers `404` and browsers cannot subscribe |
+   | `VAPID_PRIVATE_KEY` | Optional: the key that signs power alerts, an ECDSA P-256 private key as a one-line JWK: `pnpm run --silent vapid-keys | pnpm exec cf workers secrets update VAPID_PRIVATE_KEY`. The public key is derived from it and served at `GET /api/push/key`; until it is set, that answers `404` and browsers cannot subscribe |
    | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Optional: the owner's private Telegram alerts (see [Owner alerts on Telegram](#owner-alerts-on-telegram)). Until both are set, none are sent |
    | `TELEGRAM_WEBHOOK_SECRET` | Optional: the secret Telegram sends with each command to the bot. Until it is set, `POST /api/telegram` answers `401` |
    | `CONTACT_EMAIL` | Optional: address for privacy requests, revealed on the privacy page only after a Turnstile check. Until it is set, requests go to public GitHub issues |
 
-7. **Deploy.** `npm run deploy` builds, applies pending D1 migrations and deploys. With Cloudflare Workers Builds, use `npm run build` as the build command and `npm run deploy:ci` as the deploy command: migrations run first, so if one fails the previous version stays live.
-8. **Regenerate the images**: `npm run og` (social card) and `npm run icons` (both need `npx playwright install chromium` once). Edit the `<title>` in `public/favicon.svg` by hand. The colours come from `src/styles/palette.ts`; files that cannot import it keep copies to change with it: `src/styles/privacy.css`, the theme-color metas in `index.html`, `public/favicon*.svg`, and `background_color` and `theme_color` in `templates/site.webmanifest` (JSON, so it cannot carry a note).
+7. **Deploy.** `pnpm run deploy` builds, applies pending D1 migrations and deploys. With Cloudflare Workers Builds, use `pnpm run build` as the build command and `pnpm run deploy:ci` as the deploy command: migrations run first, so if one fails the previous version stays live.
+8. **Regenerate the images**: `pnpm run og` (social card) and `pnpm run icons` (both need `pnpm exec playwright install chromium` once). Edit the `<title>` in `public/favicon.svg` by hand. The colours come from `src/styles/palette.ts`; files that cannot import it keep copies to change with it: `src/styles/privacy.css`, the theme-color metas in `index.html`, `public/favicon*.svg`, and `background_color` and `theme_color` in `templates/site.webmanifest` (JSON, so it cannot carry a note).
 9. **Review `privacy.html`** for your jurisdiction. It holds the privacy notice and terms, is written for POPIA and describes this deployment's data handling; `FORKERS` comments mark what to check. Do not use utility or municipal logos, and keep the independence disclaimer.
 
 Two crons run the Worker. Every minute it opens an outage for a silent sensor, then queues the power alerts that are due, for push and for Telegram each at its own delay (an outage that has lasted `ALERT_DELAY_MS` or `TELEGRAM_ALERT_DELAY_MS`, set in `worker/lib/alerts.ts`, and the follow-up to one that was alerted: its return, or its dismissal as a false positive). Every hour it removes expired sessions.
@@ -267,11 +267,11 @@ The minute cron puts pages of subscriptions on the `PUSH_QUEUE` queue (`lights-o
 
 The owner can get the same alerts privately, in a chat with their own Telegram bot. They are not for residents. The messages are English and, unlike the public alerts, say how an outage was recorded: a silent sensor reads "No reading from home since 14:05. The power may be off.", because it can also mean a lost connection. The copy is `admin.telegram` in `src/admin/copy.ts`.
 
-To set it up, create a bot with [@BotFather](https://t.me/BotFather) and keep its token. Send the bot `/start`, then open `https://api.telegram.org/bot<token>/getUpdates` and read `message.chat.id`. Set both secrets: `npx --no-install cf workers secrets update TELEGRAM_BOT_TOKEN` and `npx --no-install cf workers secrets update TELEGRAM_CHAT_ID`.
+To set it up, create a bot with [@BotFather](https://t.me/BotFather) and keep its token. Send the bot `/start`, then open `https://api.telegram.org/bot<token>/getUpdates` and read `message.chat.id`. Set both secrets: `pnpm exec cf workers secrets update TELEGRAM_BOT_TOKEN` and `pnpm exec cf workers secrets update TELEGRAM_CHAT_ID`.
 
 These alerts come sooner than the power alerts above: once an outage has lasted `TELEGRAM_ALERT_DELAY_MS` (`worker/lib/alerts.ts`), counted from when the power went off, where push waits `ALERT_DELAY_MS`. Telegram keeps its own claims (the `telegram_*_alert_at` columns), so a short outage can send you "off" and "back on" while residents hear nothing, and a sensor outage that turns out to be a lost connection sends you "off" and then the false alarm. Each claim puts one Telegram message on `PUSH_QUEUE`, even with no subscribers. An outage cannot be deleted while either channel awaits its follow-up.
 
-The bot takes three commands. `/status` gives the status, the sensor's state and any open outage with how it was recorded; `/pause 3h` pauses outage detection (`30m`, `3h`, `2d`, up to `MAX_PAUSE_MS`), like [`lights-on pause`](#sensor); `/resume` ends a pause. Telegram posts each message to `POST /api/telegram`, which checks `TELEGRAM_WEBHOOK_SECRET`, answers only `TELEGRAM_CHAT_ID`, and replies in the response (`worker/lib/telegram-commands.ts`). To connect it once, generate a value (`openssl rand -hex 32`), set it with `npx --no-install cf workers secrets update TELEGRAM_WEBHOOK_SECRET`, then call the Bot API's `setWebhook` with `url` set to `<site>/api/telegram`, `secret_token` set to the same value and `allowed_updates` set to `["message"]`, and `setMyCommands` with `status`, `pause` and `resume` so they show in Telegram's menu.
+The bot takes three commands. `/status` gives the status, the sensor's state and any open outage with how it was recorded; `/pause 3h` pauses outage detection (`30m`, `3h`, `2d`, up to `MAX_PAUSE_MS`), like [`lights-on pause`](#sensor); `/resume` ends a pause. Telegram posts each message to `POST /api/telegram`, which checks `TELEGRAM_WEBHOOK_SECRET`, answers only `TELEGRAM_CHAT_ID`, and replies in the response (`worker/lib/telegram-commands.ts`). To connect it once, generate a value (`openssl rand -hex 32`), set it with `pnpm exec cf workers secrets update TELEGRAM_WEBHOOK_SECRET`, then call the Bot API's `setWebhook` with `url` set to `<site>/api/telegram`, `secret_token` set to the same value and `allowed_updates` set to `["message"]`, and `setMyCommands` with `status`, `pause` and `resume` so they show in Telegram's menu.
 
 `worker/lib/telegram.ts` sends each alert with the Bot API's `sendMessage`, retrying a 429, a 5xx or a network error up to `PUSH_MAX_ATTEMPTS`. Any other error (a wrong token or chat ID) is dropped and logged with Telegram's description; logs never contain the token.
 
@@ -314,49 +314,49 @@ Follow the migration rules in [AGENTS.md](AGENTS.md#hard-rules): the database ch
 ## Local development
 
 ```sh
-npm install
+pnpm install
 cp .dev.vars.example .dev.vars   # local test keys; sign in as "admin" / "test-password"
-npm run db:migrate:local
-npm run preview                  # preview the built site and Worker locally
+pnpm run db:migrate:local
+pnpm run preview                  # preview the built site and Worker locally
 ```
 
-`cf dev` needs `VAPID_PRIVATE_KEY` in your own `.dev.vars`, so copy it from `.dev.vars.example` as above; without it `GET /api/push/key` answers `404` and power alerts cannot be turned on locally. `npm run dev` starts the Vite plugin and the Worker together with hot reload.
+`cf dev` needs `VAPID_PRIVATE_KEY` in your own `.dev.vars`, so copy it from `.dev.vars.example` as above; without it `GET /api/push/key` answers `404` and power alerts cannot be turned on locally. `pnpm run dev` starts the Vite plugin and the Worker together with hot reload.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` / `dev:worker` | Local Vite and Worker development server |
-| `npm run build` / `preview` | Build Cloudflare output to `.cloudflare/output/` / preview it locally |
-| `npm test` / `test:watch` | Vitest, once or in watch mode: the `worker` project (workerd with D1) and the `node` project (`test/node/`); `CHECK_DIST=1` also checks the built assets |
-| `npm run test:coverage` | Both Vitest projects with Istanbul coverage; fails below 95% for statements, branches, functions or lines (`thresholds` in `vitest.config.ts`) |
-| `npm run test:e2e` | Playwright against an e2e build served by `vite preview`, with a fresh local database; each run writes `.dev.vars.e2e` from `.dev.vars.example` |
-| `npm run lighthouse` | Lighthouse CI on an e2e build served by `vite preview`, with a fresh local database. It audits `/`, `/en/` and `/privacy` on the mobile profile, three runs each, asserting the median ([`.github/lighthouserc.cjs`](.github/lighthouserc.cjs)). Needs Chrome |
-| `npm run test:api` / `test:api:prod` | Bruno, by hand (below) |
-| `npm run lint` / `lint:fix` / `lint:ci` | Biome: check / fix / check as CI does |
-| `npm run typecheck` | Type-check the app, Worker, tests and Node scripts; generates the Worker binding types first |
-| `npm run cf-typegen` | Generate `.cloudflare/types/index.d.ts` (git-ignored) on its own, for an editor that needs it before a typecheck |
-| `npm run db:generate` | Create a migration after changing `worker/db/schema.ts` |
-| `npm run db:migrate:local` / `db:migrate:remote` | Apply pending migrations locally / to production |
-| `npm run hash-password` | Print an `ADMIN_PASSWORD_HASH` value (input hidden) |
-| `npm run og` / `icons` | Re-render the social card and icons |
-| `npm run deploy` / `deploy:ci` | Build, migrate and deploy / migrate and deploy |
+| `pnpm run dev` / `dev:worker` | Local Vite and Worker development server |
+| `pnpm run build` / `preview` | Build Cloudflare output to `.cloudflare/output/` / preview it locally |
+| `pnpm test` / `test:watch` | Vitest, once or in watch mode: the `worker` project (workerd with D1) and the `node` project (`test/node/`); `CHECK_DIST=1` also checks the built assets |
+| `pnpm run test:coverage` | Both Vitest projects with Istanbul coverage; fails below 95% for statements, branches, functions or lines (`thresholds` in `vitest.config.ts`) |
+| `pnpm run test:e2e` | Playwright against an e2e build served by `vite preview`, with a fresh local database; each run writes `.dev.vars.e2e` from `.dev.vars.example` |
+| `pnpm run lighthouse` | Lighthouse CI on an e2e build served by `vite preview`, with a fresh local database. It audits `/`, `/en/` and `/privacy` on the mobile profile, three runs each, asserting the median ([`.github/lighthouserc.cjs`](.github/lighthouserc.cjs)). Needs Chrome |
+| `pnpm run test:api` / `test:api:prod` | Bruno, by hand (below) |
+| `pnpm run lint` / `lint:fix` / `lint:ci` | Biome: check / fix / check as CI does |
+| `pnpm run typecheck` | Type-check the app, Worker, tests and Node scripts; generates the Worker binding types first |
+| `pnpm run cf-typegen` | Generate `.cloudflare/types/index.d.ts` (git-ignored) on its own, for an editor that needs it before a typecheck |
+| `pnpm run db:generate` | Create a migration after changing `worker/db/schema.ts` |
+| `pnpm run db:migrate:local` / `db:migrate:remote` | Apply pending migrations locally / to production |
+| `pnpm run hash-password` | Print an `ADMIN_PASSWORD_HASH` value (input hidden) |
+| `pnpm run og` / `icons` | Re-render the social card and icons |
+| `pnpm run deploy` / `deploy:ci` | Build, migrate and deploy / migrate and deploy |
 
-On commit, Lefthook formats and lints the matching staged files with Biome (writing the fixes) and type-checks them; it never runs tests. `npm install` installs the hooks. Run the tests yourself; CI runs them too. CI installs npm 11 and runs lint, typecheck, build and both Vitest projects under the coverage gate (including built assets) on Node 24, and e2e on Node 24. A separate job builds the site and runs Lighthouse, which fails the build unless accessibility, best practices and SEO score 100 and performance at least 95 on every audited page.
+On commit, Lefthook formats and lints the matching staged files with Biome (writing the fixes) and type-checks them; it never runs tests. `pnpm install` installs the hooks. Run the tests yourself; CI runs them too. CI installs pnpm 12 and runs lint, typecheck, build and both Vitest projects under the coverage gate (including built assets) on Node 24, and e2e on Node 24. A separate job builds the site and runs Lighthouse, which fails the build unless accessibility, best practices and SEO score 100 and performance at least 95 on every audited page.
 
 ### API tests (Bruno)
 
 `bruno/` is a [Bruno](https://www.usebruno.com) collection: one request per endpoint, each with assertions. It runs by hand, not in CI. Start a local server with the e2e rate limits and its own database, then run the suite in a second terminal:
 
 ```sh
-cp .dev.vars.example .dev.vars.e2e   # mode e2e reads this file; npm run test:e2e also writes it
+cp .dev.vars.example .dev.vars.e2e   # mode e2e reads this file; pnpm run test:e2e also writes it
 cp bruno/.env.example bruno/.env
-npm run build
-npx --no-install cf d1 migrations apply 11111111-1111-4111-8111-111111111111 --local --mode e2e --dir drizzle --persist-to .cloudflare/state
-npx --no-install cf dev --mode e2e -- --port 8787
-npm run test:api
+pnpm run build
+pnpm exec cf d1 migrations apply 11111111-1111-4111-8111-111111111111 --local --mode e2e --dir drizzle --persist-to .cloudflare/state
+pnpm exec cf dev --mode e2e -- --port 8787
+pnpm run test:api
 ```
 
 - The local suite uses only the test credentials from `.dev.vars.example` and deletes every outage it creates. Each run makes four of the five sign-in attempts allowed per minute, so wait a minute between runs.
-- `npm run test:api:prod` runs only the `public` folder against the live site, with no credentials. The collection's pre-request script refuses anything but a public `GET` in the `production` environment.
+- `pnpm run test:api:prod` runs only the `public` folder against the live site, with no credentials. The collection's pre-request script refuses anything but a public `GET` in the `production` environment.
 
 ## Contributing
 

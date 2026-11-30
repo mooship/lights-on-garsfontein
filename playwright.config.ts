@@ -26,9 +26,9 @@ export default defineConfig({
       // Mode e2e reads .dev.vars.e2e instead of .dev.vars, so the server runs on the example values
       // the tests also read (e2e/dev-vars.ts), never a developer's own secrets.
       `node -e "require('node:fs').copyFileSync('.dev.vars.example','.dev.vars.e2e')"`,
-      'npm run build -- --mode e2e',
-      `npx --no-install cf d1 migrations apply 11111111-1111-4111-8111-111111111111 --local --mode e2e --dir drizzle --persist-to ${STATE}`,
-      `npx --no-install vite preview --mode e2e --port ${PORT}`,
+      'pnpm run build --mode e2e',
+      `pnpm exec cf d1 migrations apply 11111111-1111-4111-8111-111111111111 --local --mode e2e --dir drizzle --persist-to ${STATE}`,
+      `pnpm exec vite preview --mode e2e --port ${PORT}`,
     ].join(' && '),
     url: `http://localhost:${PORT}${STATUS_PATH}`,
     timeout: 180_000,

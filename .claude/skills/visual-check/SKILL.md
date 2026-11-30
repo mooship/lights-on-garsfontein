@@ -11,9 +11,9 @@ The model that does this check must be able to read images. Claude models can; f
 
 ## 1. Start the site
 
-1. Install the browser once if it is missing: `npx --no-install playwright install chromium`.
+1. Install the browser once if it is missing: `pnpm exec playwright install chromium`.
 2. Pick a port nobody uses (say 5190) and check that nothing listens on it: `Get-NetTCPConnection -LocalPort 5190 -State Listen` in PowerShell (an error means none), `lsof -nP -iTCP:5190 -sTCP:LISTEN` elsewhere. Another agent may have a server running, so never reuse a taken port.
-3. Build once (`npm run build`), then run `npx --no-install cf dev -- --port 5190` in the background. Wait for its ready line, run the listener check again and write down the PID: the port was free, so that process is yours. Load the home page once and let it finish.
+3. Build once (`pnpm run build`), then run `pnpm exec cf dev -- --port 5190` in the background. Wait for its ready line, run the listener check again and write down the PID: the port was free, so that process is yours. Load the home page once and let it finish.
 
 ## 2. Take the screenshots
 
@@ -30,7 +30,7 @@ Save every image under `.tmp-visual/` (ignored by git), named for size, language
 - Use the Playwright CLI from the repository root:
 
 ```bash
-npx --no-install playwright screenshot --viewport-size=390,844 --color-scheme=dark --wait-for-timeout=2000 "http://localhost:5190/en/" .tmp-visual/phone-en.png
+pnpm exec playwright screenshot --viewport-size=390,844 --color-scheme=dark --wait-for-timeout=2000 "http://localhost:5190/en/" .tmp-visual/phone-en.png
 ```
 
 If a state needs clicks or a logged outage, use a short script in `.tmp-visual/` and run it with `node .tmp-visual/shot.mjs` (import `chromium` from `playwright`; set the viewport and `colorScheme` on the context). Read each image; do not assume it is right because it was produced.

@@ -1,7 +1,7 @@
 // Lighthouse CI, mobile profile (Lighthouse's default: simulated slow 4G, 4x CPU slowdown).
 //
-// `npm run lighthouse` starts the built Worker the way playwright.config.ts does (the e2e environment and a
-// throwaway local D1; run `npm run build` first) and audits every public page. Each URL runs three times
+// `pnpm run lighthouse` starts the built Worker the way playwright.config.ts does (the e2e environment and a
+// throwaway local D1; run `pnpm run build` first) and audits every public page. Each URL runs three times
 // and the median is asserted, because a single run is noisy on shared runners. Admin and API routes are not audited.
 const PORT = 8789;
 const STATE = '.cloudflare/state';
@@ -17,9 +17,9 @@ module.exports = {
       startServerCommand: [
         `node -e "require('node:fs').rmSync('${STATE}',{recursive:true,force:true})"`,
         `node -e "require('node:fs').copyFileSync('.dev.vars.example','.dev.vars.e2e')"`,
-        'npm run build -- --mode e2e',
-        `npx --no-install cf d1 migrations apply 11111111-1111-4111-8111-111111111111 --local --mode e2e --dir drizzle --persist-to ${STATE}`,
-        `npx --no-install vite preview --mode e2e --port ${PORT} --host 127.0.0.1`,
+        'pnpm run build --mode e2e',
+        `pnpm exec cf d1 migrations apply 11111111-1111-4111-8111-111111111111 --local --mode e2e --dir drizzle --persist-to ${STATE}`,
+        `pnpm exec vite preview --mode e2e --port ${PORT} --host 127.0.0.1`,
       ].join(' && '),
       startServerReadyTimeout: 120_000,
       url: PAGES.map((path) => BASE + path),

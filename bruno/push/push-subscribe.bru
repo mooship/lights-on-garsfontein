@@ -21,7 +21,7 @@ body:json {
 }
 
 tests {
-  // This folder is not in `public`: `npm run test:api:prod` runs `public` only, and must never store a subscription in production.
+  // This folder is not in `public`: `pnpm run test:api:prod` runs `public` only, and must never store a subscription in production.
   test('200 ok, not cached, closed to other sites', () => {
     expect(res.getStatus()).to.equal(200);
     expect(res.getBody()).to.deep.equal({ ok: true });

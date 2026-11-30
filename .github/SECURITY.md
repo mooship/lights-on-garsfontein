@@ -15,7 +15,7 @@ Cloudflare's own services and the third-party pages the site links to are out of
 
 ## Testing
 
-Please test only against your own deployment or a local copy (`npm run dev:worker`). Against the live site, do not:
+Please test only against your own deployment or a local copy (`pnpm run dev:worker`). Against the live site, do not:
 
 - load test it, flood it or try to get round its rate limits;
 - try passwords or tokens against the sign-in form or the sensor endpoints;

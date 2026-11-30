@@ -2,7 +2,7 @@
 // (a shared link shows the same card whatever the power is doing); /og.png in the Worker serves it.
 // The brand is from site.config.ts; the copy is in the default locale, with the second locale (if
 // any) below. The icon path is Lucide's zap (ISC licence).
-// Usage: npm run og   (needs `npx playwright install chromium` once)
+// Usage: pnpm run og   (needs `pnpm exec playwright install chromium` once)
 import { mkdirSync, readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { escapeHtml } from '../build/html.ts';
