@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { localePath } from '../../shared/locale';
 import { site } from '../../site.config';
 
-// Checks the static output of `npm run build`. Only in CI (which builds first) or with CHECK_DIST=1.
+// Checks the static output of `pnpm run build`. Only in CI (which builds first) or with CHECK_DIST=1.
 const DIST = resolve(import.meta.dirname, '../../.cloudflare/output/v1/workers/default/assets');
 const read = (file: string) => readFileSync(resolve(DIST, file), 'utf8');
 const exists = (file: string) => existsSync(resolve(DIST, file));

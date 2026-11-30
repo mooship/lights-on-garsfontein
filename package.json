@@ -12,15 +12,15 @@
   "homepage": "https://garsfontein.timothybrits.co.za",
   "engines": {
     "node": ">=24.0.0",
-    "npm": ">=11.0.0"
+    "pnpm": ">=11.0.0"
   },
-  "packageManager": "npm@11.19.1",
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "cf dev",
     "dev:worker": "cf dev",
     "build": "vite build",
     "preview": "vite preview",
-    "pretypecheck": "npm run cf-typegen",
+    "pretypecheck": "pnpm run cf-typegen",
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.test.json && tsc -p tsconfig.node.json",
     "lint": "biome check --error-on-warnings .",
     "lint:fix": "biome check --write .",
@@ -39,10 +39,10 @@
     "hash-password": "node scripts/hash-password.ts",
     "vapid-keys": "node scripts/vapid-keys.ts",
     "og": "node scripts/build-og.ts",
-    "deploy": "npm run build && npm run deploy:ci",
+    "deploy": "pnpm run build && pnpm run deploy:ci",
     "prepare": "lefthook install --force",
     "icons": "node scripts/build-icons.ts",
-    "deploy:ci": "npm run db:migrate:remote && cf deploy"
+    "deploy:ci": "pnpm run db:migrate:remote && cf deploy"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^5.3.0",
@@ -70,19 +70,5 @@
     "vite": "^8.3.8",
     "vite-plugin-solid": "^2.11.16",
     "vitest": "^5.0.4"
-  },
-  "overrides": {
-    "@esbuild-kit/core-utils": {
-      "esbuild": "^0.25.12"
-    },
-    "@usebruno/cli": {
-      "axios": "^1.20.0",
-      "form-data": "^4.0.6",
-      "js-yaml": "^4.3.2",
-      "@faker-js/faker": "^10.6.0",
-      "csv-parse": "^7.0.3",
-      "uuid": "^11.1.1",
-      "yaml": "^2.8.3"
-    }
   }
 }

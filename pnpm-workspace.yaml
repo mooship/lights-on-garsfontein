@@ -1,0 +1,13 @@
+# Packages published less than 3 days ago (4320 minutes) are not resolved. Do not lower it.
+minimumReleaseAge: 4320
+allowBuilds:
+  esbuild: true
+  workerd: true
+  lefthook: false
+  protobufjs: false
+overrides:
+  "@esbuild-kit/core-utils>esbuild": ^0.25.12
+  "@usebruno/cli>axios": ^1.20.0
+  "@usebruno/cli>form-data": ^4.0.6
+  "@usebruno/cli>js-yaml": ^4.3.2
+  "@usebruno/cli>csv-parse": ^7.0.3

@@ -9,7 +9,7 @@ updates:
       timezone: Africa/Johannesburg
     open-pull-requests-limit: 1
     cooldown:
-      default-days: 7
+      default-days: 3
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
@@ -32,7 +32,7 @@ updates:
       timezone: Africa/Johannesburg
     open-pull-requests-limit: 1
     cooldown:
-      default-days: 7
+      default-days: 3
     groups:
       actions:
         patterns: ["*"]

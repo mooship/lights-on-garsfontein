@@ -6,6 +6,6 @@
 *.ico binary
 
 # Generated files: collapsed in GitHub diffs and excluded from language stats.
-package-lock.json linguist-generated
+pnpm-lock.yaml linguist-generated
 worker/worker-configuration.d.ts linguist-generated
 drizzle/meta/** linguist-generated

@@ -1,6 +1,6 @@
 // Renders every app icon from one SVG source into public/ with Playwright:
 // favicon.ico (16/32/48), apple-touch-icon.png (180), icon-192/512.png and icon-maskable-512.png.
-// Usage: npm run icons   (needs `npx playwright install chromium` once)
+// Usage: pnpm run icons   (needs `pnpm exec playwright install chromium` once)
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { PALETTE } from '../src/styles/palette.ts';
