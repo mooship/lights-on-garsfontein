@@ -45,6 +45,7 @@ export default defineConfig((ctx) => {
               '/feed.xml',
               '/badge.svg',
               '/en/badge.svg',
+              '/health',
             ],
           },
           triggers: [
@@ -157,6 +158,7 @@ export default defineConfig((ctx) => {
               '/feed.xml',
               '/badge.svg',
               '/en/badge.svg',
+              '/health',
             ],
           },
           domains: ['garsfontein.timothybrits.co.za'],

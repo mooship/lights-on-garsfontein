@@ -23,6 +23,7 @@ import {
   FAVICON_OFF_PATH,
   FAVICON_ON_PATH,
   FEED_PATH,
+  HEALTH_PATH,
   OG_IMAGE_PATH,
   OUTAGES_PATH,
   PRIVACY_PAGE_PATH,
@@ -1838,4 +1839,12 @@ test.describe('unexpected responses', () => {
       expect(await response.text()).toContain(site.brand.full);
     });
   }
+
+  test('answers the health check through the Worker, not the 404 page', async ({ request }) => {
+    const response = await request.get(HEALTH_PATH);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/json');
+    expect(response.headers()['cache-control']).toBe('no-store');
+    expect(await response.json()).toEqual({ status: 'ok' });
+  });
 });

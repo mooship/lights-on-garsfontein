@@ -32,6 +32,7 @@ export default defineConfig((ctx) => {
           '/feed.xml',
           '/badge.svg',
           '/en/badge.svg',
+          '/health',
         ],
       },
       domains: isTest ? [] : ['<YOUR_DOMAIN>'],
