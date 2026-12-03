@@ -46,6 +46,7 @@ It words the status as the site does: green for on, red for off, and grey for "N
 | `GET /feed.xml` | Atom feed of the 20 most recent outages, false positives excluded | `max-age=300` | Shared 60/min; CORS |
 | `GET /og.png` | Social card; status-neutral | `max-age=60` | None |
 | `GET /badge.svg`, `/en/badge.svg` | The status as an image to embed ([Show the status on your site](#show-the-status-on-your-site)) | `max-age=60`; 12 s at the edge | Shared 60/min; CORS |
+| `GET /health` (and `HEAD`) | Liveness for uptime monitors: `200` with `{"status":"ok"}`. It answers without touching the database, so it says the Worker is up, not that the sensor is reporting, and it is not counted as a visit or a heartbeat | `no-store` | None |
 | `GET /sitemap.xml`, `/robots.txt` | Search engine files | `max-age=3600` | None |
 | `POST /api/contact` | The privacy contact address | `no-store` | 5/min; Turnstile |
 | `GET /api/push/key` | The public key (`publicKey`, base64url) that a browser subscribes to power alerts with; `404` with `not_configured` while the key is unset | `max-age=86400` | Shared 60/min |

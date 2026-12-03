@@ -3,6 +3,7 @@ import { adminRoutes } from './admin';
 import { authRoutes } from './auth';
 import { badgeRoutes } from './badge';
 import { contactRoutes } from './contact';
+import { healthRoutes } from './health';
 import { historyRoutes } from './history';
 import { pushRoutes } from './push';
 import { seoRoutes } from './seo';
@@ -20,4 +21,5 @@ export const routes: Routes = {
   ...contactRoutes,
   ...pushRoutes,
   ...telegramRoutes,
+  ...healthRoutes,
 };

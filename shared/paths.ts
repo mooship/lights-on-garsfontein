@@ -25,6 +25,8 @@ export const TIMER_PATH = '/api/admin/timer';
 export const SITEMAP_PATH = '/sitemap.xml';
 export const ROBOTS_PATH = '/robots.txt';
 export const OG_IMAGE_PATH = '/og.png';
+/** Liveness for uptime monitors; see worker/routes/health.ts. */
+export const HEALTH_PATH = '/health';
 /** The status image other sites embed, one per language: the edge cache ignores query strings. */
 export const badgePath = (locale: Locale) => `${localePath(locale)}badge.svg`;
 const BADGE_PATHS: readonly string[] = LOCALES.map(badgePath);
@@ -46,7 +48,14 @@ export const FAVICON_OFF_PATH = '/favicon-off.svg';
  * Worker routes outside API_PREFIX. cloudflare.config.ts and cloudflare.example.config.ts list them again in
  * `assets.run_worker_first`, which cannot import this; change them together.
  */
-export const WORKER_PAGES: readonly string[] = [SITEMAP_PATH, ROBOTS_PATH, OG_IMAGE_PATH, FEED_PATH, ...BADGE_PATHS];
+export const WORKER_PAGES: readonly string[] = [
+  SITEMAP_PATH,
+  ROBOTS_PATH,
+  OG_IMAGE_PATH,
+  FEED_PATH,
+  HEALTH_PATH,
+  ...BADGE_PATHS,
+];
 
 /** The views of the live reading, which can change without an outage changing (a heartbeat, a pause). */
 export const LIVE_VIEWS: readonly string[] = [STATUS_PATH, ...BADGE_PATHS];
